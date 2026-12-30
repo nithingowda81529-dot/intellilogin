@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<section class="card narrow"><h2>Welcome back</h2><p class="sub">Every sign-in is scored before you get in.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="typing" id="typing">
+<label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username">
+<label for="pw">Password</label><input id="pw" name="password" type="password" required autocomplete="current-password">
+{% if demo %}<details><summary>Attack simulator (demo mode)</summary><p class="sub">Pretend the sign-in comes from another network to see the engine react.</p>
+<label for="demo_ip">Sign in from</label><select id="demo_ip" name="demo_ip">{% for n, ip in samples.items() %}<option value="{{ ip }}">{{ n }}</option>{% endfor %}</select>
+<label class="check"><input type="checkbox" name="demo_new_device"> Use an unknown device</label>
+<label class="check"><input type="checkbox" name="demo_night"> Pretend it is 3 AM</label></details>{% endif %}
+<button class="full">Sign in</button></form>
+<p class="sub" style="margin-top:14px">No account? <a href="{{ url_for('register') }}">Create one</a></p></section>
+<script src="{{ url_for('static', filename='typing.js') }}"></script>{% endblock %}

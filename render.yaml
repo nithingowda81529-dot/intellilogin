@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: intellilogin
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEMO_MODE
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.11.9"

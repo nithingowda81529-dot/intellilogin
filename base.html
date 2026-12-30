@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>IntelliLogin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}"><meta name="theme-color" content="#1d4ed8"><link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}"><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><a class="brand" href="/">Intelli<i>Login</i></a>
+<nav>{% if session.uid %}<a href="{{ url_for('dashboard') }}">Dashboard</a>{% if session.admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost">Sign out</button></form>{% endif %}</nav></header>
+<main>{% for c, m in get_flashed_messages(with_categories=true) %}<div class="msg {{ c }} narrow">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}</main><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");</script></body></html>

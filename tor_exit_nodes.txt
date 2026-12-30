@@ -1,0 +1,5 @@
+# Sample Tor exit nodes. Refresh the full list from https://check.torproject.org/torbulkexitlist
+185.220.101.1
+185.220.101.2
+185.220.100.240
+185.220.100.241

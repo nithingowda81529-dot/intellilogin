@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "macros.html" import table with context %}{% block body %}
+<section class="card"><h2>Admin dashboard</h2>
+<div class="stats" style="margin-top:12px"><div class="stat"><b>{{ users }}</b>Users</div><div class="stat"><b>{{ counts.allow + counts.mfa_ok }}</b>Let in</div>
+<div class="stat"><b>{{ counts.step_up }}</b>Code required</div><div class="stat"><b>{{ counts.block }}</b>Blocked</div><div class="stat"><b>{{ counts.fail + counts.locked }}</b>Failed / locked</div></div></section>
+<section class="card"><h3>Risk level distribution</h3>
+{% for name, n in bands.items() %}<div class="hist"><span>{{ name }}</span><div class="track"><div class="fill {{ {'Low':'low','Medium':'med','High':'high','Critical':'crit'}[name] }}" style="width:{{ (n / mx * 100)|round }}%"></div></div><span>{{ n }}</span></div>{% endfor %}</section>
+<section class="card"><h3>All recent sign-ins</h3>{{ table(events, true) }}</section>{% endblock %}

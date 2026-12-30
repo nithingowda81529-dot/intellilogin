@@ -1,0 +1,9 @@
+{% macro risk(ev, parts) %}{% set b = ev.score|band %}
+<div class="meter"><span class="score {{ b[1] }}">{{ ev.score }}</span><div><div class="band {{ b[1] }}">{{ b[0] }} risk</div><div>{{ ev.action|actname }}</div></div></div>
+{% for k, label in labels.items() %}<div class="bar"><span>{{ label }}</span><div class="track"><div class="fill {{ b[1] }}" style="width:{{ (parts.get(k, 0) / weights[k] * 100)|round }}%"></div></div><span>+{{ parts.get(k, 0) }}</span></div>{% endfor %}
+<p class="sub">Rule points {{ ev.rule }} + AI boost {{ ev.score - ev.rule }} (Isolation Forest anomaly {{ ev.ml }}/100)</p>
+{% endmacro %}
+{% macro table(events, show_user=false) %}
+<div class="wrap"><table><tr><th>Time</th>{% if show_user %}<th>Account</th>{% endif %}<th>Result</th><th>Score</th><th>Location</th><th>IP</th></tr>
+{% for e in events %}<tr><td>{{ e.ts|dt }}</td>{% if show_user %}<td>{{ e.email }}</td>{% endif %}<td><span class="pill {{ e.action }}">{{ e.action|actname }}</span></td><td>{{ e.score if e.score is not none else '-' }}</td><td>{{ e.city }}{{ ', ' if e.city }}{{ e.country }}</td><td>{{ e.ip }}</td></tr>{% endfor %}</table></div>
+{% endmacro %}
